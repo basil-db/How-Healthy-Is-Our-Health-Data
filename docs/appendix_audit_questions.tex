@@ -1,0 +1,330 @@
+% Audit questions per data quality dimension (Stage 1).
+\section{Audit questions per data quality dimension}
+\label{app:audit-questions}
+
+Questions asked of each dataset in the Stage~1 exploratory audit, by dimension. A dataset is absent from a dimension when no check of that dimension was applied to it.
+
+\subsection*{Conformance}
+\noindent Values, relations, and computed fields comply with specified formats, schemas, and constraints.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item Do the coded report, drug and reaction fields contain only documented codes?
+  \item Are the country fields valid ISO 3166-1 codes?
+  \item With what precision are dates recorded (year, month or day)?
+  \item Is the age unit plausible for the age value, or are ages coded in months or days likely to be years?
+  \item Does the drug-name field contain non-pharmaceutical entries or dose information?
+  \item Does every drug and reaction record belong to a report, and does every report have a drug, a suspect drug and a reaction?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item Do image identifiers follow the pattern \texttt{ISIC\_} plus seven digits?
+  \item Do the coded metadata fields use only the documented vocabulary?
+  \item Is \texttt{age\_approx} a multiple of five, and how often is it 0?
+  \item Can every image file be read, and does its size match \texttt{pixels\_x} and \texttt{pixels\_y}?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item Do all labels belong to the 14 findings or \texttt{No Finding}, and is \texttt{No Finding} ever combined with a finding?
+  \item Which values occur in \texttt{Patient Gender} and \texttt{View Position}?
+  \item Are ages between 0 and 120 years?
+  \item Does every image name start with its patient identifier?
+  \item Are the released images 1024 $\times$ 1024 pixels and single-channel (random sample)?
+\end{itemize}
+\item[HMP (HMQCP v35)]\mbox{}
+\begin{itemize}
+  \item Are the required metadata columns present?
+  \item Are sample identifiers nine-digit numbers in the OTU table and in the metadata?
+  \item Are all counts numeric, non-negative integers?
+  \item Do the body-site labels belong to the 18 HMP sites?
+  \item Are taxonomy strings well formed, to which rank is each OTU assigned, and how many OTUs belong to phyla that have since been renamed?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item How often do the APACHE physiology variables hold the value $-1$ (not measured)?
+  \item Are laboratory results numeric?
+  \item Is age numeric or \texttt{\textgreater{} 89}?
+  \item Do all stay identifiers in the clinical tables have a row in \texttt{patient}?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item Do both note files have the documented columns?
+  \item Is \texttt{note\_id} unique within and across the files, and composed of subject, note type and sequence number?
+  \item Does each \texttt{hadm\_id} belong to one patient?
+  \item Is the key (\texttt{subject\_id}, \texttt{hadm\_id}, \texttt{note\_seq}) unique?
+  \item Do all \texttt{subject\_id} and \texttt{hadm\_id} values exist in MIMIC-IV?
+  \item Which note types occur?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item Does the mapping file have the documented columns, language codes and annotation flags?
+  \item Do file names follow the naming scheme and the documented section names?
+  \item Are the text files valid UTF-8?
+  \item Does the replaced version still contain masking placeholders?
+  \item Do the annotation offsets reproduce the annotated text in both versions and both layers?
+  \item Do the clinical entity labels belong to the documented set?
+  \item Do the files match the released SHA-256 checksums?
+\end{itemize}
+\end{description}
+
+\subsection*{Completeness}
+\noindent Expected data elements are present and missingness is quantified and characterised.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item How often is each report-level and drug-level field missing?
+  \item How often are sex, age and weight all missing?
+  \item How many populated values are placeholders?
+  \item Which fields are missing together?
+  \item Does missingness differ by reporter type, source country, seriousness and drug role?
+  \item Is missingness associated with other properties of the report?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item How often is each metadata field missing, overall and by contributing site?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item Do any metadata fields have missing values?
+  \item Is every image in exactly one of the official split lists?
+  \item By how much were the images downscaled from their original size?
+  \item How many images, patients and findings have bounding boxes?
+  \item Does every metadata row have an image file?
+\end{itemize}
+\item[HMP (HMQCP v35)]\mbox{}
+\begin{itemize}
+  \item How many samples have both sequence data and metadata, and what characterises those with only one of them (identifier range, read depth, visit)?
+  \item Which metadata columns have missing values?
+  \item How many visits and body sites does each subject contribute, and does this differ by sex?
+  \item How many samples have fewer than 1,000 reads or none, and how sparse are the count vectors?
+  \item How often are the quality flags missing, and do samples with missing flags differ in read depth?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item How often is each field of \texttt{patient} missing?
+  \item What share of stays has at least one row in each clinical table?
+  \item What share of stays has an APACHE mortality prediction?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item How often is each column missing, and how many notes have empty text?
+  \item Which sections of the note template are present, and which are present but empty?
+  \item What share of admissions has a discharge summary, and how many have more than one?
+  \item How many admissions have no diagnosis code?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item Is every file of the mapping present as text and as annotation in both versions, and are there files that the mapping does not list?
+  \item Are any text files empty?
+\end{itemize}
+\end{description}
+
+\subsection*{Consistency}
+\noindent No logical contradictions, rule violations, or inadmissible value combinations within or across records.
+\begin{description}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item Do patients have more than one recorded sex, or lesions more than one patient?
+  \item Do images of the same lesion carry different diagnoses?
+  \item Do patients have both age 0 and a non-zero age?
+  \item How does image resolution differ between contributing sites?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item Do patients have more than one recorded gender, and how far do their ages spread?
+  \item Do chronic findings (emphysema, fibrosis, hernia) disappear at a later follow-up of the same patient?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item Do the hospital medians of the same laboratory test differ in a way that points to different units?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item Is \texttt{storetime} ever earlier than \texttt{charttime}?
+  \item Do note times fall within the linked admission?
+  \item Does \texttt{note\_seq} follow the order of \texttt{charttime} within an admission?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item Do the masked and the replaced version carry the same sequence of de-identification labels?
+  \item Do de-identified spans overlap clinical entity annotations?
+  \item Is the same string annotated with more than one entity label, how many mentions and files does this affect, and which label pairs are involved?
+\end{itemize}
+\end{description}
+
+\subsection*{Plausibility}
+\noindent Values fall within clinically or statistically expected ranges and distributions.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item Are ages and weights within plausible ranges?
+  \item How many drugs and reactions does a report list?
+  \item Does the receipt date precede the receive date?
+  \item Does treatment end before it starts, and how often is its duration zero days?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item Are images nearly black or nearly white, or clipped in the shadows or highlights?
+  \item Are images unusually blurred (variance of the Laplacian)?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item How many images are of children, and how does label prevalence differ between children and adults?
+  \item How much of each sampled image is useful area, and how sharp is it?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item How often is one vital-sign value repeated over a long run of readings?
+  \item Does the standardised mortality ratio change when stays with $-1$ entries are included, by APACHE version?
+  \item Are there hospitals without a recorded death?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item Are \texttt{charttime} and \texttt{storetime} recorded to the day only?
+  \item How long are the notes?
+  \item Do notes contain the Unicode replacement character?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item Which calendar years occur in the dates of the replaced version?
+  \item Which patient ages occur in the replaced version?
+\end{itemize}
+\end{description}
+
+\subsection*{Uniqueness}
+\noindent Records and identifiers are free of unwarranted duplicates.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item Do reports share a \texttt{safetyreportid}, carry a version above 1 or reference a duplicate?
+  \item What share of drug records does openFDA map to a substance, and do unmapped records still name an active substance?
+  \item Is the same drug name mapped in some records and unmapped in others?
+  \item How many distinct drug names remain after normalisation?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item Are image identifiers unique?
+  \item Do different images have identical pixels, do they belong to the same patient and lesion, and do they carry the same diagnosis?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item Are image names and metadata rows unique?
+  \item Do patients appear in both the train/validation and the test list?
+\end{itemize}
+\item[HMP (HMQCP v35)]\mbox{}
+\begin{itemize}
+  \item Are sample identifiers and metadata rows unique?
+  \item Do different samples have identical count vectors?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item Are stay identifiers unique, and how many patients have more than one stay?
+  \item Do laboratory rows repeat the same stay, time, test and result?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item How many notes share their text with another note, in how many groups, and within one patient or across patients?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item Do different files have the same text?
+\end{itemize}
+\end{description}
+
+\subsection*{Timeliness}
+\noindent Data are sufficiently current or temporally appropriate for the intended use.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item Which period do the receive dates cover, and how are the reports distributed over years and months?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item In which years were the patients discharged?
+  \item Do laboratory and vital-sign records fall before unit admission or after unit discharge?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item How long after \texttt{charttime} are notes stored?
+\end{itemize}
+\end{description}
+
+\subsection*{Representativeness}
+\noindent Data reflect the target population in variety, depth, and class balance.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item From which countries and reporter types do the reports come?
+  \item How concentrated are the drug records on the most frequent drug names?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item How are the images distributed over contributing sites, sex, anatomical site and skin type?
+  \item How detailed is the recorded diagnosis of malignant images?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item How many images does each patient contribute?
+  \item How are the images distributed over age groups and labels?
+  \item Which demographic fields are available?
+\end{itemize}
+\item[HMP (HMQCP v35)]\mbox{}
+\begin{itemize}
+  \item How many samples and how many reads does each body site have?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item How many hospitals contribute, and how are the stays distributed over them?
+  \item For how many hospitals is a clinical table empty or nearly empty?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item How many patients have notes, how many notes does a patient have, and how many patients appear in only one of the two files?
+  \item What share of the notes of each type has no admission (\texttt{hadm\_id})?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item How do the files with clinical entity annotations compare with the whole corpus by report type, section, language and length?
+  \item How is language distributed over the report types?
+\end{itemize}
+\end{description}
+
+\subsection*{Informativeness}
+\noindent Features are understandable, non-redundant, and relevant to the analytical task.
+\begin{description}
+\item[FAERS (openFDA)]\mbox{}
+\begin{itemize}
+  \item How often is the narrative populated, and how often is it only the release template?
+  \item How often is the indication populated, uninformative or a placeholder, and does a reaction term repeat the indication?
+  \item How often is the dosage text missing, a placeholder or without a number?
+  \item How many of seven key elements does a report contain (report quality score)?
+\end{itemize}
+\item[ISIC 2020]\mbox{}
+\begin{itemize}
+  \item How does the diagnosis relate to the confirmation method?
+  \item How many images does each patient contribute?
+\end{itemize}
+\item[NIH ChestX-ray14]\mbox{}
+\begin{itemize}
+  \item Which images carry \texttt{No Finding}, and how do they differ in view position and age?
+  \item How many findings does an image carry?
+\end{itemize}
+\item[HMP (HMQCP v35)]\mbox{}
+\begin{itemize}
+  \item Which metadata columns, including the quality flags, hold a single value?
+\end{itemize}
+\item[eICU-CRD]\mbox{}
+\begin{itemize}
+  \item How many stays have a \texttt{note} record, and how much distinct text do these records contain?
+\end{itemize}
+\item[MIMIC-IV-Note]\mbox{}
+\begin{itemize}
+  \item How many de-identification placeholders does a note contain?
+\end{itemize}
+\item[CARMEN-I]\mbox{}
+\begin{itemize}
+  \item How are the mentions distributed over the entity labels?
+  \item How often are entities nested in an entity of the same or of another label?
+  \item How many masking placeholders does the masked version contain, and of which kind?
+\end{itemize}
+\end{description}

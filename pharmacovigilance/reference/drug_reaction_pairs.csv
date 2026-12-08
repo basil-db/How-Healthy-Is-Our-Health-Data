@@ -1,0 +1,31 @@
+drug_names,reaction,label,source
+ROSIGLITAZONE|AVANDIA,MYOCARDIAL INFARCTION,positive,FDA 2007 black box warning; Nissen & Wolski NEJM 2007
+ROFECOXIB|VIOXX,MYOCARDIAL INFARCTION,positive,Withdrawn 2004; APPROVe trial
+FLUOROQUINOLONE|CIPROFLOXACIN|LEVOFLOXACIN|MOXIFLOXACIN|CIPRO|LEVAQUIN|AVELOX,TENDON RUPTURE,positive,FDA 2008 black box warning
+FLUOROQUINOLONE|CIPROFLOXACIN|LEVOFLOXACIN|MOXIFLOXACIN|CIPRO|LEVAQUIN|AVELOX,AORTIC ANEURYSM,positive,FDA 2018 safety communication
+ISOTRETINOIN|ACCUTANE|CLARAVIS|ABSORICA,DEPRESSION,positive,FDA MedWatch; multiple case series
+METOCLOPRAMIDE|REGLAN,TARDIVE DYSKINESIA,positive,FDA 2009 black box warning
+INFLIXIMAB|REMICADE|INFLECTRA,TUBERCULOSIS,positive,FDA 2001 safety alert; class-wide TNF-alpha risk
+PEMBROLIZUMAB|KEYTRUDA,PNEUMONITIS,positive,FDA label; immune-mediated AE class effect
+PEMBROLIZUMAB|KEYTRUDA,COLITIS,positive,FDA label; immune-mediated AE class effect
+CLOZAPINE|CLOZARIL,AGRANULOCYTOSIS,positive,FDA REMS program; well-established risk
+METHOTREXATE,HEPATOTOXICITY,positive,FDA label; dose-dependent hepatotoxicity
+METHOTREXATE,PANCYTOPENIA,positive,FDA label; bone marrow suppression
+VALPROIC ACID|VALPROATE SODIUM|DEPAKOTE|DEPAKENE,PANCREATITIS,positive,FDA 2000 black box warning
+LAMOTRIGINE|LAMICTAL,STEVENS-JOHNSON SYNDROME,positive,FDA label; well-established risk
+DUPILUMAB|DUPIXENT,CONJUNCTIVITIS,positive,FDA label; known ocular AE
+SEMAGLUTIDE|OZEMPIC|WEGOVY,PANCREATITIS,positive,FDA label warning; GLP-1 class effect
+TIRZEPATIDE|MOUNJARO|ZEPBOUND,PANCREATITIS,positive,FDA label warning; GLP-1/GIP class effect
+RITUXIMAB,PROGRESSIVE MULTIFOCAL LEUKOENCEPHALOPATHY,positive,FDA 2006 safety alert; JC virus reactivation
+FINASTERIDE|PROPECIA|PROSCAR,SEXUAL DYSFUNCTION,positive,FDA 2012 label update; post-finasteride syndrome
+NIVOLUMAB|OPDIVO,HEPATITIS,positive,FDA label; immune-mediated hepatitis
+METFORMIN|GLUCOPHAGE,MYOCARDIAL INFARCTION,negative,Cardioprotective; UKPDS showed reduced MI risk
+OMEPRAZOLE|PRILOSEC,TENDON RUPTURE,negative,No known musculoskeletal mechanism
+ACETAMINOPHEN,AGRANULOCYTOSIS,negative,No haematological toxicity at therapeutic doses
+ASPIRIN,TARDIVE DYSKINESIA,negative,No dopaminergic mechanism
+LISINOPRIL|ZESTRIL|PRINIVIL,HEPATOTOXICITY,negative,ACE inhibitors: no established hepatotoxic risk
+AMLODIPINE|NORVASC,PANCREATITIS,negative,No established pancreatic risk
+SIMVASTATIN|ZOCOR,COLITIS,negative,No established GI inflammatory risk
+LEVOTHYROXINE|SYNTHROID,AGRANULOCYTOSIS,negative,No haematological toxicity
+GABAPENTIN|NEURONTIN,MYOCARDIAL INFARCTION,negative,No established cardiovascular risk
+PREDNISONE,STEVENS-JOHNSON SYNDROME,negative,"Corticosteroids are treatment for SJS, not a cause"

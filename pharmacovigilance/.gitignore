@@ -1,0 +1,4 @@
+data/
+reports/
+*.parquet
+__pycache__/

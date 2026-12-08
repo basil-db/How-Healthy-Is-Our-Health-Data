@@ -1,0 +1,4 @@
+data/
+reports/
+*.duckdb
+__pycache__/

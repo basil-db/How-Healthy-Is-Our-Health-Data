@@ -1,0 +1,10 @@
+numpy
+pandas>=2.2
+scipy
+scikit-learn
+duckdb
+pyarrow
+tabulate
+openpyxl
+xgboost
+opencv-python-headless
