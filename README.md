@@ -13,18 +13,15 @@ Each dataset is analysed in three stages:
 3. **Downstream impact**: one representative analysis per domain, repeated under the conditions
    identified in the first two stages.
 
-![Overview of the three analysis stages](docs/methodology_visual.png)
-
-
 ## Contents
 
-| Folder | Datasets | Stage 2 findings | Stage 3 analysis |
-|---|---|---|---|
-| [`pharmacovigilance/`](pharmacovigilance) | FAERS (openFDA drug adverse event reports) | P1 to P5 | Disproportionality signals (PRR) under report selection |
-| [`medical_imaging/`](medical_imaging) | ISIC 2020, NIH ChestX-ray14 | I1 to I5 | Shortcut tests on a melanoma classifier (ISIC 2020) |
-| [`microbiome/`](microbiome) | Human Microbiome Project (HMQCP v35) | M1 to M4 | Read-depth thresholds and longitudinal community change |
-| [`operational_care/`](operational_care) | eICU-CRD | O3 to O5 | In-hospital mortality prediction |
-| [`clinical_text/`](clinical_text) | MIMIC-IV-Note, CARMEN-I | T1 to T4 | Automated ICD coding from discharge summaries |
+| Folder | Datasets | Stage 3 analysis |
+|---|---|---|
+| [`pharmacovigilance/`](pharmacovigilance) | FAERS (openFDA drug adverse event reports) | Disproportionality signals (PRR) under report selection |
+| [`medical_imaging/`](medical_imaging) | ISIC 2020, NIH ChestX-ray14 | Shortcut tests on a melanoma classifier (ISIC 2020) |
+| [`microbiome/`](microbiome) | Human Microbiome Project (HMQCP v35) | Read-depth thresholds and longitudinal community change |
+| [`operational_care/`](operational_care) | eICU-CRD | In-hospital mortality prediction |
+| [`clinical_text/`](clinical_text) | MIMIC-IV-Note, CARMEN-I | Automated ICD coding from discharge summaries |
 
 Every folder has its own README with the data source, the commands, a description of each script
 and a table of all definitions and parameters. The scripts of a folder share one module
