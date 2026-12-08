@@ -13,7 +13,7 @@ Each dataset is analysed in three stages:
 3. **Downstream impact**: one representative analysis per domain, repeated under the conditions
    identified in the first two stages.
 
-![Overview of the three analysis stages](docs/methodology_visual.pdf)
+![Overview of the three analysis stages](docs/methodology_visual.png)
 
 
 ## Contents
